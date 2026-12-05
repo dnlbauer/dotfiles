@@ -12,6 +12,10 @@
 `sh -c "$(curl -fsLS get.chezmoi.io)" -- init --one-shot dnlbauer`
 ```
 
+## Agent skills
+
+On private machines, `chezmoi apply` installs [skillshare](https://github.com/runkids/skillshare), clones the skills repo to `~/.config/skillshare`, and syncs the skills to all detected AI tools. Update them later with `skillshare pull`.
+
 ## Updateing files
 
 1. Re-add updated files:

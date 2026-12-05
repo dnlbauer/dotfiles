@@ -1,0 +1,15 @@
+{{ if eq .machineClass "private" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Agent skills live in the skillshare repo; init clones it and syncs to every detected AI tool.
+export PATH="$HOME/.local/bin:$PATH"
+
+command -v skillshare >/dev/null || curl -fsSL https://raw.githubusercontent.com/runkids/skillshare/main/install.sh | sh
+
+if [ ! -f "${XDG_CONFIG_HOME:-$HOME/.config}/skillshare/config.yaml" ]; then
+    skillshare init \
+        --remote ssh://git@git.dbauer.me:2222/bauer/agent-skills.git \
+        --git-root root --mode merge --no-copy --no-skill
+fi
+{{ end -}}
