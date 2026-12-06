@@ -1,0 +1,28 @@
+# Environment for every zsh: interactive, login, scripts, `zsh -c`, `ssh host cmd`.
+# Re-runs in every zsh, so keep it cheap and silent: exports only, no output,
+# no tty access. Interactive setup belongs in ~/.zshrc / ~/.zshrc.local.
+
+# De-duplicate PATH (keeps the first occurrence), so nested shells don't pile up entries.
+typeset -U path PATH
+
+# system preferences
+export LANG=en_US.UTF-8
+
+# Prefered programs
+export EDITOR='vim'
+
+# Force ssh/ssh-add to always prompt for passphrases in the terminal. On WSL,
+# DISPLAY is set (WSLg) and the ssh-askpass package is installed, so without
+# this OpenSSH prefers popping up a GUI askpass dialog instead of asking here.
+export SSH_ASKPASS_REQUIRE='never'
+
+path+=("$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin")
+
+# After the PATH additions, since bat may live in ~/.local/bin or ~/.cargo/bin.
+if (( $+commands[bat] )); then
+    export MANPAGER='bat -plman'
+    export PAGER='bat'
+fi
+
+# Untracked per-machine values and secrets
+[[ -f $HOME/.environment.local ]] && source $HOME/.environment.local

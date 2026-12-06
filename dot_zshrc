@@ -25,26 +25,22 @@ autoload -U +X compinit
   fi
 }
 
-if [ -f $HOME/.zshrc.local ]; then
-    source $HOME/.zshrc.local
-fi
-
 setopt noEXTENDED_GLOB
 
-ENV_FILE="$HOME/.environment"
-LOCAL_ENV_FILE="$HOME/.environment.local"
+# Env vars come from ~/.zshenv (+ ~/.environment.local), read by every zsh.
 
 ALIAS_FILE="$HOME/.aliases"
 LOCAL_ALIAS_FILE="$HOME/.aliases.local"
 
-source $ENV_FILE
-if [ -f $LOCAL_ENV_FILE ]; then
-    source $LOCAL_ENV_FILE
-fi
 source $ALIAS_FILE
 if [ -f $LOCAL_ALIAS_FILE ]; then
     source $LOCAL_ALIAS_FILE
 fi
+
+# Prepend the newest nvm-installed Node to PATH (nvm itself is lazy-loaded)
+NODE_BIN=$(print -l $HOME/.nvm/versions/node/v*/bin(N) | sort -V | tail -1)
+[[ -n $NODE_BIN ]] && export PATH="$NODE_BIN:$PATH"
+unset NODE_BIN
 
 # configure oh-my-zsh/nvm for lazy loading nvm
 zstyle ':omz:plugins:nvm' lazy yes
@@ -63,3 +59,7 @@ bindkey -v
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 bindkey '^f' fzf-file-widget
 
+# Host-specific overrides, last so they can override everything above
+if [ -f $HOME/.zshrc.local ]; then
+    source $HOME/.zshrc.local
+fi

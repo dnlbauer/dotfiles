@@ -1,0 +1,7 @@
+# Per-machine environment: local PATH entries, secrets. Not tracked in git.
+# chezmoi only creates this file if it is missing and keeps it at mode 0600;
+# it never changes the contents.
+#
+# Sourced by ~/.zshenv in EVERY zsh (scripts, `zsh -c`, `ssh host cmd`), so
+# put exports only here: no output, no completions, no tty access.
+# Interactive setup goes into ~/.zshrc.local instead.
