@@ -25,8 +25,8 @@ autoload -U +X compinit
   fi
 }
 
-if [ -f $HOME/.zshrc_local ]; then
-    source $HOME/.zshrc_local
+if [ -f $HOME/.zshrc.local ]; then
+    source $HOME/.zshrc.local
 fi
 
 setopt noEXTENDED_GLOB
@@ -45,10 +45,6 @@ source $ALIAS_FILE
 if [ -f $LOCAL_ALIAS_FILE ]; then
     source $LOCAL_ALIAS_FILE
 fi
-
-NODE_BIN=$(print -l $HOME/.nvm/versions/node/v*/bin(N) | sort -V | tail -1)
-[[ -n $NODE_BIN ]] && export PATH="$NODE_BIN:/$PATH"
-unset NODE_BIN
 
 # configure oh-my-zsh/nvm for lazy loading nvm
 zstyle ':omz:plugins:nvm' lazy yes

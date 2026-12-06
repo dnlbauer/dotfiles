@@ -1,7 +1,4 @@
-#!/bin/bash
-
 # system preferences
-export TERM="xterm-256color"
 export LANG=en_US.UTF-8
 
 # Prefered programs
@@ -12,7 +9,7 @@ export EDITOR='vim'
 # this OpenSSH prefers popping up a GUI askpass dialog instead of asking here.
 export SSH_ASKPASS_REQUIRE='never'
 
-if type bat > /dev/null; then
+if command -v bat >/dev/null 2>&1; then
     export MANPAGER='bat -plman'
     export PAGER='bat'
 fi
@@ -22,3 +19,9 @@ fi
 export PATH="${PATH}:$HOME/.local/bin"
 export PATH="${PATH}:$HOME/bin"
 export PATH="${PATH}:$HOME/.cargo/bin"
+
+# Prepend the newest nvm-installed Node to PATH (nvm itself is lazy-loaded)
+NODE_BIN=$(print -l $HOME/.nvm/versions/node/v*/bin(N) | sort -V | tail -1)
+[[ -n $NODE_BIN ]] && export PATH="$NODE_BIN:$PATH"
+unset NODE_BIN
+

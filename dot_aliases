@@ -3,11 +3,11 @@ alias ls='ls --color=auto'
 alias l='ls --color=auto -lFh'
 alias ll='ls -lah --color=auto'
 
-if type nvim > /dev/null; then
+if (( $+commands[nvim] )); then
     alias vim=nvim
 fi
 
-if type bat > /dev/null; then
+if (( $+commands[bat] )); then
     alias cat='bat -pp'
 fi
 
@@ -50,8 +50,8 @@ codex() {
 }
 copilot() {
   if [[ ${1-} == resume ]]; then
-    command claude --resume "${@:2}"
+    command copilot --resume "${@:2}"
   else
-    command claude "$@"
+    command copilot "$@"
   fi
 }
