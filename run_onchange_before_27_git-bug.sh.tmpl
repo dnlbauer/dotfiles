@@ -1,0 +1,18 @@
+{{ if eq .machineClass "private" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+VERSION="0.12.0"
+INSTALL_DIR="${HOME}/.local/bin"
+
+if "${INSTALL_DIR}/git-bug" version 2>/dev/null | grep -qF "$VERSION"; then
+    exit 0
+fi
+
+mkdir -p "$INSTALL_DIR"
+curl -fsSL -o "${INSTALL_DIR}/git-bug" \
+    "https://github.com/git-bug/git-bug/releases/download/v${VERSION}/git-bug_{{ .chezmoi.os }}_{{ .chezmoi.arch }}"
+chmod +x "${INSTALL_DIR}/git-bug"
+
+echo "Installed git-bug v${VERSION} to ${INSTALL_DIR}/git-bug"
+{{ end -}}
