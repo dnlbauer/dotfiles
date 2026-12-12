@@ -42,3 +42,7 @@ There is no build, lint, or test suite — this is a config repo. "Testing" a ch
 - **`bin/`** → installs to `~/bin/`; `executable_term-background` detects terminal light/dark background via OSC 11 for theme-matching in nvim etc.
 - **`.chezmoiignore`** lists source-repo-only paths (`README.md`, `.codex`, `AGENTS.md`, `CLAUDE.md`, `CLAUDE.local.md`, `install.sh`, `key.txt.age`) that chezmoi should never install to `$HOME`, plus a `machineClass`-gated conditional excluding `.ssh/config.d/home`, `.ssh/config.d/web`, `.claude/settings.json`, and `.pi` on any machine that isn't `machineClass = "private"` — `~/.claude/settings.json` has no user-level `.local.json` merge mechanism, so machines with differing Claude Code config (e.g. `enabledPlugins`) manage that file by hand instead of via chezmoi.
 - **Age encryption**: `key.txt.age` (repo root) is an age private key encrypted with a passphrase.`run_onchange_before_02_decrypt-age-key.sh.tmpl` decrypts it into `~/.config/chezmoi/key.txt`.
+
+# Permissions
+
+- Never read my local env files. This includes `~/.environment.local`
