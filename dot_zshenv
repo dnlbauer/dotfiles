@@ -26,3 +26,12 @@ fi
 
 # Untracked per-machine values and secrets
 [[ -f $HOME/.environment.local ]] && source $HOME/.environment.local
+
+# Light or dark themes. On a light machine, put `export TERM_BACKGROUND=light`
+# in ~/.environment.local. Read by ~/.vimrc, fzf (below) and chezmoi (pi theme).
+export TERM_BACKGROUND=${TERM_BACKGROUND:-dark}
+# Keep an existing --color, so nested shells don't append it again.
+[[ $FZF_DEFAULT_OPTS == *--color=* ]] ||
+    export FZF_DEFAULT_OPTS="--color=$TERM_BACKGROUND${FZF_DEFAULT_OPTS:+ $FZF_DEFAULT_OPTS}"
+# bat uses the terminal's own palette, so it needs no light/dark switch.
+export BAT_THEME=ansi

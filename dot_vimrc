@@ -53,9 +53,8 @@ call plug#end()
 
 let g:vim_markdown_folding_disabled = 1
 
-" Pick the gruvbox light/dark variant from the terminal background.
-" $TERM_BACKGROUND is set at shell startup by ~/bin/term-background (an OSC 11
-" query); default to dark when it is unset (non-interactive, no detection).
+" Pick the gruvbox light/dark variant from $TERM_BACKGROUND, which ~/.zshenv
+" exports (override per machine in ~/.environment.local). Dark when unset.
 let g:gruvbox_contrast_dark = 'hard'
 let g:gruvbox_contrast_light = 'hard'
 if $TERM_BACKGROUND ==# 'light'

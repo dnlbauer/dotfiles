@@ -49,7 +49,7 @@
   },
   "enableInstallTelemetry": false,
   "tuiMode": "fullscreen",
-  "theme": "dark",
+  "theme": {{ env "TERM_BACKGROUND" | default "dark" | quote }},
   "images": {
     "blockImages": false
   },
