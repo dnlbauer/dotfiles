@@ -6,6 +6,33 @@ key.txt.age
 install.sh
 AGENTS.md
 
+{{- if eq .chezmoi.os "windows" }}
+
+# Windows: allowlist, so new Linux files never reach it by accident. "!" always
+# wins over an ignore in chezmoi, so private-only files must stay inside the
+# machineClass condition here; ignoring them further below has no effect.
+*
+*/**
+!.gitconfig
+!.editorconfig
+!.ssh
+!.ssh/config
+!.ssh/config.d
+!.config
+!.config/powershell
+!.config/powershell/**
+!*.ps1
+{{- if eq .machineClass "private" }}
+!.ssh/config.d/home
+!.ssh/config.d/web
+{{- end }}
+{{- else }}
+
+# Windows-only files
+.config/powershell
+*.ps1
+{{- end }}
+
 {{- if ne .machineClass "private" }}
 .ssh/config.d/home
 .ssh/config.d/web

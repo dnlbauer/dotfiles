@@ -1,0 +1,12 @@
+{{ if and (eq .chezmoi.os "windows") (eq .machineClass "private") -}}
+$ErrorActionPreference = 'Stop'
+
+$key = "$HOME\.config\chezmoi\key.txt"
+if (Test-Path $key) { exit 0 }
+
+Write-Host 'Decrypting age key ...'
+New-Item -ItemType Directory -Force (Split-Path $key) | Out-Null
+& $env:CHEZMOI_EXECUTABLE age decrypt --output $key --passphrase "$env:CHEZMOI_SOURCE_DIR\key.txt.age"
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Write-Host 'Done decrypting age key'
+{{ end -}}

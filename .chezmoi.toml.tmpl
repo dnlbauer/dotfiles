@@ -20,6 +20,14 @@ encryption = "age"
     identity = "~/.config/chezmoi/key.txt"
     recipient = "age1q8r0dfsjadzq8fy6453acvurhzt7ndptyur0xrkwfh76tx7fwyks3lxp42"
 
+{{- if eq .chezmoi.os "windows" }}
+
+# Run setup scripts without loading the PowerShell profile
+[interpreters.ps1]
+    command = "powershell"
+    args = ["-NoLogo", "-NoProfile", "-File"]
+{{- end }}
+
 [data]
     github_email = {{ $github_email | quote }}
     machineClass = {{ $machineClass | quote }}

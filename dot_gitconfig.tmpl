@@ -9,11 +9,17 @@
 	pager = sh -c 'command -v diff-so-fancy >/dev/null && diff-so-fancy | less --tabs=4 -RX || less --tabs=4 -RX'
 	autocrlf = input
 	attributesFile = {{ .chezmoi.homeDir }}/.gitattributes
+{{- if and (eq .chezmoi.os "windows") (stat "C:/Windows/System32/OpenSSH/ssh.exe") }}
+	# Git's bundled ssh cannot reach the Windows ssh-agent service
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+{{- end }}
 [alias]
 	co = commit
 	ch = checkout
 	br = branch
+{{- if ne .chezmoi.os "windows" }}
     worktree-ai = "!~/.local/bin/git-worktree-ai"
+{{- end }}
 [interactive]
 	diffFilter = sh -c 'command -v diff-so-fancy >/dev/null && diff-so-fancy --patch || cat'
 [color]
@@ -43,10 +49,18 @@
 	path = ~/.gitconfig.local
 [pull]
 	rebase = false
+{{- if eq .chezmoi.os "windows" }}
+# credential.helper (Git Credential Manager) is set by Git for Windows itself
+{{- if eq .machineClass "private" }}
+[credential "https://git.dbauer.me"]
+	provider = generic
+{{- end }}
+{{- else }}
 [credential]
 	helper = store
 [gpg]
     program = /usr/bin/gpg
+{{- end }}
 [include]
     path = ~/.gitconfig.local
 [diff "jupyternotebook"]

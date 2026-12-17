@@ -6,6 +6,19 @@
 `sh -c "$(curl -fsLS get.chezmoi.io)" -- init dnlbauer`
 ```
 
+### Windows
+
+```powershell
+winget install twpayne.chezmoi
+chezmoi init dnlbauer
+chezmoi diff --exclude=encrypted  # the key for these only exists after the first apply
+chezmoi apply
+```
+
+Choose `private` at home and `public` at work. This installs the Git and SSH config, `.editorconfig` and the `resume` wrappers for AI tools in PowerShell. Everything else is Linux only.
+
+Applying replaces `~/.gitconfig` and `~/.ssh/config`. Move anything worth keeping to `~/.gitconfig.local` and `~/.ssh/config.d/local` first.
+
 ## One shot (removes chezmoi after install)
 
 ```bash
