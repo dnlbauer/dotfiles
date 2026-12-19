@@ -21,6 +21,10 @@ AGENTS.md
 !.config
 !.config/powershell
 !.config/powershell/**
+!AppData
+!AppData/Roaming
+!AppData/Roaming/Zellij
+!AppData/Roaming/Zellij/**
 !*.ps1
 {{- if eq .machineClass "private" }}
 !.ssh/config.d/home
@@ -29,6 +33,7 @@ AGENTS.md
 {{- else }}
 
 # Windows-only files
+AppData
 .config/powershell
 *.ps1
 {{- end }}

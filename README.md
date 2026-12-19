@@ -15,7 +15,7 @@ chezmoi diff --exclude=encrypted  # the key for these only exists after the firs
 chezmoi apply
 ```
 
-Choose `private` at home and `public` at work. This installs the Git and SSH config, `.editorconfig` and the `resume` wrappers for AI tools in PowerShell. Everything else is Linux only.
+Choose `private` at home and `public` at work. This installs the Git, SSH and Zellij config, `.editorconfig` and the `resume` wrappers for AI tools in PowerShell. Everything else is Linux only.
 
 Applying replaces `~/.gitconfig` and `~/.ssh/config`. Move anything worth keeping to `~/.gitconfig.local` and `~/.ssh/config.d/local` first.
 
